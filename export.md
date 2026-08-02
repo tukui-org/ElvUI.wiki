@@ -1,8 +1,13 @@
 ## Exporting/Importing ElvUI Profiles
 
+## I need to upgrade my profile.
+You can do so here: <https://profile.elvui.dev/converter>  
+> After pasting your import string into the input field,  
+> Click copy button and click `Copy as !E2!` to import into `ElvUI 15.19` or higher.
+
 ## Where can I get profiles from other people?
 
-https://wago.io/elvui & The `show-your-ui` channel in our Discord.  
+<https://wago.io/elvui> & The `show-your-ui` channel in our Discord.  
 
 ## What can I do with it?
 
