@@ -1,173 +1,69 @@
-## Aura filters in retail
+## Introduction
 
-All the below mentioned "filter lists" are official Blizzard APIs.  
-Filtering in retail is very basic starting in patch 12.0 and going forward.  
-It is no longer possible to implement custom "Whitelists" and "Blacklists" based on names or IDs.  
-For the technical side of this updated aura filtering process please refer to the [Warcraft Wiki Page](https://warcraft.wiki.gg/wiki/API_C_TooltipInfo.GetUnitAura).  
+- Aura filtering in Midnight is limited and basic and can not be compared to previous expansions.
+- Patch 12.1.0 [August 2026] restricted this process even further.
+- This wiki page is meant for ElvUI version 15.22 or later [Release: TBD - likely August 14th 2026]
+- If you have trouble displaying auras you should do the reset-to-default process further down this page.
 
-## TL:DR + Q&A
+## Optimized defaults
 
-`Can I reposition spell x or y ?`  
-- Only if its part of the "Aura Indicator(Class)" Dropdown in the "Filters" tab of the ElvUI options.  
-- You can not add more spells to this Blizzard pre-defined list.  
+- The default setup which filters are enable and disabled for each frame has been optimized.
+- Those updates to defaults will not apply to your modified user profiles.
+- If you would like to apply those defaults to your own profile, follow the guide below.
 
-`Can I blacklist/whitelist spell x or y ?`  
-- Addons don't get access to aura data such as name or ID.  
-- The above is impossible unless the ID is part of the list further down this page.  
+<details>
+<summary>[Click Me] - I confirm that my ElvUI version is 15.22 or higher</summary>
 
-`Why is there no highlight for dispellable debuff xyz ?`
-- If the usual frame coloring highlight does not work for a very specific mechanic/debuff,  
-that means Blizzard flagged it as a "Private Aura" and there is nothing you can do about it  
-other than displaying the Private Aura container on the frame.
+<br>
 
-`How can I hide aura x or y from my frames ?`
-- Not possible unless the id is part of the spells listed further down this page.
+<details>
+<summary>[Click Me] - Reset Unitframe filters to the optimized defaults</summary>
 
-`How can I show aura x or y on my frames ?`
-- Not possible unless the id is part of the spells listed further down this page,  
-in which case you can go in Filters > Aura Indicator(Class) and configure them  
-from the Dropdown called "Select Spell".
+![Guide image: Unitframes](https://i.imgur.com/bZ2z41r.png)
 
-## How to add or remove filters in ElvUI
+</details>
 
-Go into the options tab for whatever Unitframe or Nameplate you want to edit.  
-Click on Auras and then select either Buffs, Debuffs or Custom.  
-In each tab you'll find "Filters" in which you can select from the below mentioned.  
+<details>
+<summary>[Click Me] - Reset Nameplate filters to the optimized defaults</summary>
 
-To give one very basic example: If you want to work on your party frames you should go into  
-UnitFrames > Group Units > Party > Auras > Then choose Buffs or Debuffs > Then click Filters  
+![Guide image: Nameplates](https://i.imgur.com/JkK3Z9z.png)
 
-## Main checkboxes
+</details>
 
-`Player:`
-- Displays all auras cast by yourself.
-- Checking this overrides all choices made inside the "Player" group.  
+</details>
 
-`Player Dispellable:`
-- Displays all auras your current specialization and talent setup can dispell.
-- Only works for highlighting/glow and only shows icons if the aura is not flagged "Private".  
+## Available filters explained
 
-`Blocklist:`
-- Blocks all listed ids from showing up on the frame.  
-- Full list of ids/spells is listed further down this page under "More whitelisted IDs".  
-- You can **not** add more ids to this list. Blizzard pre-defined this list.  
+- `Player` enabling this checkbox will display all of **your own** auras. Buffs and Debuffs.
+- `Allow Others` enabling this checkbox will enable all other auras and also give you control how to filter them.
 
-## Player & Others Checkboxes
+- `Filter Allow` enabling this checkbox means nothing will be displayed except IDs added in your selected **Allow List**.
+  - On friendly units only Buffs can be tracked via ID.
+  - On enemy units only Debuffs can be tracked via ID.
+  - Be careful on which unit you turn on the `Filter Allow` checkbox. You might end up missing important auras.
+- `Filter Block` enabling this checkbox means all IDs added in your selected **Block List** will be removed.
+  - The IDs you're adding into this list have to be considered never-secret by Blizzard.
+  - This very limited list of never-secret IDs can be found [here](https://www.wowhead.com/spells?filter=131;1;0)
 
-`Important:` Displays "Important" auras. There is no documentation or info whether an aura is important or not.  
-
-`Raid:` Displays "Raid" auras. This is usually everything you apply except mounts, tabards and other permanent auras.  
-`Raid Frames:` Displays Blizzards "Hots and Shields"-Whitelist (List of spells posted below).  
-
-`Is Cancelable:` Displays buffs which you are able to cancel using right-click or /cancelaura name.  
-`Not Cancelable:` Displays buffs which you can not cancel using right-click or /cancelaura name.  
-
-`Crowd Control:` Displays "CC" debuffs. There is no documentation or info whether a debuff is considered CC or not.  
-
-`Big Defensive:` Displays "Big Defensive" buffs. There is no documentation whether a buff is considered a Big Defensive or not.  
-`External Defensive:` Displays buffs like Pain Suppression and Life Cocoon. There is no list of included auras in this filter.  
-
-## Spells whitelisted in the "Raid Frames" filter
-
-**Addons can not modify these lists - no adding or removing spells**  
-
-`Preservation Evoker:`
-- 355941 - Dream Breath
-- 363502 - Dream Flight
-- 364343 - Echo
-- 366155 - Reversion
-- 367364 - Echo Reversion
-- 373267 - Lifebind
-- 376788 - Echo Dream Breath
-
-`Augmentation Evoker:`
-- 360827 - Blistering Scales
-- 395152 - Ebon Might
-- 410089 - Prescience
-- 410263 - Inferno's Blessing
-- 410686 - Symbiotic Bloom
-- 413984 - Shifting Sands
-
-`Resto Druid:`
-- 774 - Rejuv
-- 8936 - Regrowth
-- 33763 - Lifebloom
-- 48438 - Wild Growth
-- 155777 - Germination
-
-`Disc Priest:`
-- 17 - Power Word: Shield
-- 194384 - Atonement
-- 1253593 - Void Shield
-
-`Holy Priest:`
-- 139 - Renew
-- 41635 - Prayer of Mending
-- 77489 - Echo of Light
-
-`Mistweaver Monk:`
-- 115175 - Soothing Mist
-- 119611 - Renewing Mist
-- 124682 - Enveloping Mist
-- 450769 - Aspect of Harmony
-
-`Restoration Shaman:`
-- 974, 383648 - Earth Shield
-- 61295 - Riptide
-- 207400 - Ancestral Vigor
-- 382024 - Earthliving Weapon
-- 444490 - Hydrobubble
-
-`Holy Paladin:`
-- 53563 - Beacon of Light
-- 156322 - Eternal Flame
-- 156910 - Beacon of Faith
-- 1244893 - Beacon of the Savior
-
-## More whitelisted IDs (usually used in Aura Highlight and/or Blocklist)
-
-**Addons can not modify these lists - no adding or removing spells**  
-
-`Long-term Raid Buffs:`
-- 1126 - Mark of the Wild
-- 1459 - Arcane Intellect
-- 6673 - Battle Shout
-- 21562 - Power Word: Fortitude
-- 369459 - Source of Magic
-- 462854 - Skyfury
-- 474754 – Symbiotic Relationship
-
-`Blessing of the Bronze Auras:`
-- 381732 - Death Knight
-- 381741 - Demon Hunter
-- 381746 – Druid
-- 381748 – Evoker
-- 381749 – Hunter
-- 381750 – Mage
-- 381751 – Monk
-- 381752 – Paladin
-- 381753 – Priest
-- 381754 – Rogue
-- 381756 – Shaman
-- 381757 – Warlock
-- 381758 - Warrior
-
-`Long-term Self Buffs:`
-- 433568 - Rite of Sanctification
-- 433583 - Rite of Adjuration
-
-`Rogue Poisons:`
-- 2823 - Deadly Poison
-- 8679 - Wound Poison
-- 3408 - Crippling Poison
-- 5761 - Numbing Poison
-- 315584 - Instant Poison
-- 381637 - Atrophic Poison
-- 381664 - Amplifying Poison
-
-`Shaman Imbuements:`
-- 319773 – Windfury Weapon
-- 319778 – Flametongue Weapon
-- 382021, 382022 – Earthliving Weapon
-- 457496, 457481 – Tidecaller's Guard
-- 462757, 462742 – Thunderstrike Ward
+- `Important` displays all auras with the important flag.
+  - You can use `/dump C_Spell.IsSpellImportant(ID)` and replace ID with the numeric ID of your test aura.
+  - This will print either true or false in your ingame chat then you'll know if its considered important or not.
+- `Dispellable` displays auras which are dispellable, purgable or stealable. Regardless if ur party or raid setup can handle it.
+- `Player Dispellable` displays auras someone in your party or raid can dispel, purge or steal. Depending on unit target.
+  - If you enable it on a enemy unit it shows buffs someone in your party or raid can purge or steal.
+  - If you enable it on a friendly unit it shows debuffs someone in your party or raid can dispel.
+- `Raid` displays a set of auras depending on unit target.
+  - If you enable it on a enemy unit, it shows all debuffs you apply.
+  - If you enable it on a friendly unit, it shows all debuffs your current spec/talent setup can dispel.
+- `Raid Frames` displays self-cast hots and shields.
+  - To check if your hot or shield is included, search for it in ElvUI -> Filters -> Select Filter -> Aura Indicator (Class).
+- `Is Cancelable` displays all buffs which you can right-click to cancel, such as mounts, oils and most raidbuffs.
+- `Crowd Control` displays all auras with the CC flag.
+  - You can use `/dump C_Spell.IsSpellCrowdControl(ID)` and replace ID with the numeric ID of your test aura.
+  - This will print either true or false in your ingame chat then you'll know if its considered CC or not.
+- `Big Defensive` displays all auras with the big defensive flag.
+  - You can use `/dump C_UnitAuras.AuraIsBigDefensive(ID)` and replace ID with the numeric ID of your test aura.
+  - This will print either true or false in your ingame chat then you'll know if its considered a big defensive or not.
+- `External Defensive` displays all auras with the external defensive flag.
+  - You can use `/dump C_Spell.IsExternalDefensive(ID)` and replace ID with the numeric ID of your test aura.
+  - This will print either true or false in your ingame chat then you'll know if its considered a external defensive or not.
