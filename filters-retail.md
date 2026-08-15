@@ -2,7 +2,7 @@
 
 - Aura filtering in Midnight is limited and basic and can not be compared to previous expansions.
 - Patch 12.1.0 [August 2026] restricted this process even further.
-- This wiki page is meant for ElvUI version 15.22 or later [Release: TBD - likely August 14th 2026]
+- This wiki page is meant for ElvUI version 15.22 or later
 - If you have trouble displaying auras you should load optimized defaults from the next section.
 
 ## Optimized defaults
