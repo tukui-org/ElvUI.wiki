@@ -3,6 +3,7 @@
 All filter strings are combined with a `|`  
 The very first string of each input box should always be `HARMFUL` (For Debuffs) or `HELPFUL` (For Buffs)  
 Piping multiple strings together should be imagined as an "AND" statement  
+
 If you randomly pipe together strings without a logic you won't see any auras at all  
 Example of a bad string: `HELPFUL|IMPORTANT|CROWD_CONTROL|BIG_DEFENSIVE`  
 That means to show something the aura has to be a buff which is important, a cc and big defensive at the same time  
