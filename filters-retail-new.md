@@ -91,7 +91,7 @@ This will print either true or false in your ingame chat then you'll know if its
 Those are also special helpful auras that show on enemy even if non-stealable  
 
 `DISPELLABLE`  
-Displays auras which are dispellable, purgable or stealable. Regardless if ur party or raid setup can handle it  
+Displays auras which are dispellable, purgable or stealable. Regardless if your party or raid setup can handle it  
 
 ## Filter checkboxes  
 
