@@ -39,11 +39,11 @@ If configuring Buffs: Someone in your party or raid can purge or steal it
 If configuring Debuffs: Someone in your party or raid can dispel it  
 
 `RAID_IN_COMBAT`  
-When combined with HELPFUL and PLAYER it will show self-cast hots and shields  
+When combined with `HELPFUL` and `PLAYER` it will show self-cast hots and shields  
 Whats being displayed matches the ElvUI Aura Indicator (Class) list in the Filters Dropdown  
 
 `CANCELABLE`  
-Works on HELPFUL|PLAYER to show Buffs "Player"(You) can click off / cancel with right-click  
+Works on `HELPFUL|PLAYER` to show Buffs "Player"(You) can click off / cancel with right-click  
 
 `INCLUDE_NAME_PLATE_ONLY`  
 When added to the string, include nameplate-only flagged auras  
