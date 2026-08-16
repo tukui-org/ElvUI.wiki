@@ -33,7 +33,7 @@ You can NOT blacklist Buffs on enemy units
 **Show all your important hots and shields:**  
 `HELPFUL|RAID_IN_COMBAT|PLAYER` + `Maximum Duration 300`  
 
-## Filter strings  
+## Valid filter strings  
 
 `HELPFUL`  
 Require it to be a Buff  
