@@ -1,4 +1,4 @@
-## Filter process description
+## How filtering works in ElvUI for Midnight
 
 All filter strings are combined with a `|`  
 The very first string of each input box should always be `HARMFUL` (For Debuffs) or `HELPFUL` (For Buffs)  
