@@ -49,22 +49,22 @@ Works on HELPFUL|PLAYER to show Buffs "Player"(You) can click off / cancel with 
 When added to the string, include nameplate-only flagged auras  
 
 `EXTERNAL_DEFENSIVE`  
-You can use /dump C_Spell.IsExternalDefensive(ID) and replace ID with the numeric ID of your test aura  
+You can use `/dump C_Spell.IsExternalDefensive(ID)` and replace ID with the numeric ID of your test aura  
 This will print either true or false in your ingame chat then you'll know if its considered a external defensive or not  
 Some examples: Pain suppression, Iron Bark, Life Cocoon  
 
 `CROWD CONTROL`  
-You can use /dump C_Spell.IsSpellCrowdControl(ID) and replace ID with the numeric ID of your test aura  
+You can use `/dump C_Spell.IsSpellCrowdControl(ID)` and replace ID with the numeric ID of your test aura  
 This will print either true or false in your ingame chat then you'll know if its considered CC or not  
 Some examples: Fear, Polymorph, Entangling Roots  
 
 `BIG_DEFENSIVE`  
-You can use /dump C_UnitAuras.AuraIsBigDefensive(ID) and replace ID with the numeric ID of your test aura  
+You can use `/dump C_UnitAuras.AuraIsBigDefensive(ID)` and replace ID with the numeric ID of your test aura  
 This will print either true or false in your ingame chat then you'll know if its considered a big defensive or not  
 Some examples: Ice Block, Bubble, Blur, Barkskin  
 
 `IMPORTANT`  
-You can use /dump C_Spell.IsSpellImportant(ID) and replace ID with the numeric ID of your test aura  
+You can use `/dump C_Spell.IsSpellImportant(ID)` and replace ID with the numeric ID of your test aura  
 This will print either true or false in your ingame chat then you'll know if its considered important or not  
 Those are also special helpful auras that show on enemy even if non-stealable  
 
