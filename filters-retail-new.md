@@ -22,7 +22,7 @@ You can NOT blacklist Buffs on enemy units
 ## Filter setup examples
 
 **Show all Buffs you can apply except if their duration is longer than 5 minutes:**  
-`HELPFUL|PLAYER` + `Maximum Duration 300` + `Player or Pet` enabled (colored chcekbox)  
+`HELPFUL|PLAYER` + `Maximum Duration 300` + `Player or Pet` enabled (colored checkbox)  
 
 **Show only Buffs which are tracked on the Whitelist filter:**  
 `HELPFUL` + `Allow List: Whitelist` + `Use: Allow` enabled (colored checkbox)  
@@ -34,10 +34,10 @@ You can NOT blacklist Buffs on enemy units
 `HELPFUL|RAID_IN_COMBAT|PLAYER` + `Maximum Duration 300`  
 
 **Show only Debuffs which your current talent setup can dispel:**  
-`HARMFUL|RAID|PLAYER`
+`HARMFUL|RAID|PLAYER` + `Maximum Duration 0`
 
 **Show Debuffs which anyone in your party or raid can dispel:**  
-`HARMFUL|RAID_PLAYER_DISPELLABLE`
+`HARMFUL|RAID_PLAYER_DISPELLABLE` + `Maximum Duration 0`
 
 ## Valid filter strings  
 
