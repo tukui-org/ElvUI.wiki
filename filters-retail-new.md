@@ -33,7 +33,7 @@ You can NOT blacklist Buffs on enemy units
 **Show all your important hots and shields:**  
 `HELPFUL|RAID_IN_COMBAT|PLAYER` + `Maximum Duration 300`  
 
-**Show only Debuffs which your current talent setup can dispel:**
+**Show only Debuffs which your current talent setup can dispel:**  
 `HARMFUL|RAID|PLAYER`
 
 **Show Debuffs which anyone in your party or raid can dispel:**  
