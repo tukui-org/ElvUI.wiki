@@ -21,17 +21,23 @@ You can NOT blacklist Buffs on enemy units
 
 ## Filter setup examples
 
-**Show all buffs you can apply except if their duration is longer than 5 minutes:**  
-`HELPFUL|PLAYER` + `Maximum Duration 300` + `Player or Pet` enabled  
+**Show all Buffs you can apply except if their duration is longer than 5 minutes:**  
+`HELPFUL|PLAYER` + `Maximum Duration 300` + `Player or Pet` enabled (colored chcekbox)  
 
-**Show only buffs which are tracked on the Whitelist filter:**  
-`HELPFUL` + `Allow List: Whitelist` + `Use: Allow` enabled  
+**Show only Buffs which are tracked on the Whitelist filter:**  
+`HELPFUL` + `Allow List: Whitelist` + `Use: Allow` enabled (colored checkbox)  
 
-**Show only debuffs applied by yourself except CC:**  
-`HARMFUL|PLAYER|!CROWD_CONTROL` + `Maximum Duration 0` + `Player or Pet` enabled  
+**Show only Debuffs applied by yourself except CC:**  
+`HARMFUL|PLAYER|!CROWD_CONTROL` + `Maximum Duration 0` + `Player or Pet` enabled (colored checkbox)  
 
 **Show all your important hots and shields:**  
 `HELPFUL|RAID_IN_COMBAT|PLAYER` + `Maximum Duration 300`  
+
+**Show only Debuffs which your current talent setup can dispel:**
+`HARMFUL|RAID|PLAYER`
+
+**Show Debuffs which anyone in your party or raid can dispel:**  
+`HARMFUL|RAID_PLAYER_DISPELLABLE`
 
 ## Valid filter strings  
 
@@ -86,6 +92,12 @@ Those are also special helpful auras that show on enemy even if non-stealable
 Displays auras which are dispellable, purgable or stealable. Regardless if ur party or raid setup can handle it  
 
 ## Filter checkboxes  
+
+**Those candidate checkboxes have multiple states:**  
+1) `Include` (colored checkbox)  
+2) `Exclude` (grey checkbox)  
+3) `Not used` (empty checkbox)  
+___
 
 `Player or Pet`  
 From any player or pet  
