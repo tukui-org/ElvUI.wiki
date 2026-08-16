@@ -19,6 +19,14 @@ Blacklisting is limited to "You can only blacklist/block Debuffs on enemy units 
 You can NOT whitelist Debuffs on friendly units  
 You can NOT blacklist Buffs on enemy units  
 
+## Filter setup examples
+
+**Show all buffs you can apply except if their duration is longer than 5 minutes.:**  
+`HELPFUL|PLAYER` + `Maximum Duration 300` + `Player or Pet` enabled  
+
+**Show only buffs which are tracked on the Whitelist filter:**  
+`HELPFUL` + `Allow List: Whitelist` + `Use: Allow` enabled  
+
 ## Filter strings  
 
 `HELPFUL`  
