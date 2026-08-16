@@ -75,7 +75,7 @@ You can use `/dump C_Spell.IsExternalDefensive(ID)` and replace ID with the nume
 This will print either true or false in your ingame chat then you'll know if its considered a external defensive or not  
 Some examples: Pain suppression, Iron Bark, Life Cocoon  
 
-`CROWD CONTROL`  
+`CROWD_CONTROL`  
 You can use `/dump C_Spell.IsSpellCrowdControl(ID)` and replace ID with the numeric ID of your test aura  
 This will print either true or false in your ingame chat then you'll know if its considered CC or not  
 Some examples: Fear, Polymorph, Entangling Roots  
