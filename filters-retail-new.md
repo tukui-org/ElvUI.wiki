@@ -6,7 +6,7 @@ Piping multiple strings together should be imagined as an "AND" statement
 
 If you randomly pipe together strings without a logic you won't see any auras at all  
 Example of a bad string: `HELPFUL|IMPORTANT|CROWD_CONTROL|BIG_DEFENSIVE`  
-That means to show something the aura has to be a buff which is important, a cc and big defensive at the same time  
+That translates into "The aura is a buff which is important, a cc and big defensive" at the same time (Impossible)  
 
 It is possible to add a "NOT" statement to a filter string using `!` like so `!CROWD_CONTROL`  
 
