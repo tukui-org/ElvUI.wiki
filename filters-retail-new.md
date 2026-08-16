@@ -21,11 +21,17 @@ You can NOT blacklist Buffs on enemy units
 
 ## Filter setup examples
 
-**Show all buffs you can apply except if their duration is longer than 5 minutes.:**  
+**Show all buffs you can apply except if their duration is longer than 5 minutes:**  
 `HELPFUL|PLAYER` + `Maximum Duration 300` + `Player or Pet` enabled  
 
 **Show only buffs which are tracked on the Whitelist filter:**  
 `HELPFUL` + `Allow List: Whitelist` + `Use: Allow` enabled  
+
+**Show only debuffs applied by yourself except CC:**  
+`HARMFUL|PLAYER|!CROWD_CONTROL` + `Maximum Duration 0` + `Player or Pet` enabled  
+
+**Show all your important hots and shields:**  
+`HELPFUL|RAID_IN_COMBAT|PLAYER` + `Maximum Duration 300`  
 
 ## Filter strings  
 
