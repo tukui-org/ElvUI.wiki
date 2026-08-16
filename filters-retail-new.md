@@ -14,10 +14,10 @@ For example `HELPFUL` + enabled checkbox for `Use: Allow` will display all Buffs
 And `HARMFUL` + enabled checkbox for `Use: Block` will display all Debuffs except the IDs in "Blacklist"  
 
 The following Blizzard restrictions apply at all times:  
-Whitelisting is limited to "You can only whitelist/track Buffs on friendly units via ID"  
-Blacklisting is limited to "You can only blacklist/block Debuffs on enemy units via ID"  
-You can NOT whitelist Debuffs on friendly units  
-You can NOT blacklist Buffs on enemy units  
+1) Whitelisting is limited to "You can only whitelist/track Buffs on friendly units via ID"  
+2) Blacklisting is limited to "You can only blacklist/block Debuffs on enemy units via ID"  
+3) You can NOT whitelist Debuffs on friendly units  
+4) You can NOT blacklist Buffs on enemy units  
 
 ## Filter setup examples
 
