@@ -1,69 +1,143 @@
-## Introduction
+## How filtering works in ElvUI for Midnight
 
-- Aura filtering in Midnight is limited and basic and can not be compared to previous expansions.
-- Patch 12.1.0 [August 2026] restricted this process even further.
-- This wiki page is meant for ElvUI version 15.22 or later
-- If you have trouble displaying auras you should load optimized defaults from the next section.
+All filter strings are combined with a `|`  
+The very first string of each input box should always be `HARMFUL` (For Debuffs) or `HELPFUL` (For Buffs)  
+Piping multiple strings together should be imagined as an "AND" statement  
+Example `HARMFUL|RAID|PLAYER` means that it displays Debuffs which your current spec/talent setup can dispel  
 
-## Optimized defaults
+If you randomly pipe together strings without a logic you won't see any auras at all  
+Example of a bad string: `HELPFUL|IMPORTANT|CROWD_CONTROL|BIG_DEFENSIVE`  
+That translates into "The aura is a buff which is important, a cc and big defensive" at the same time (Impossible)  
 
-- The default setup which filters are enable and disabled for each frame has been optimized.
-- Those updates to defaults will not apply to your modified user profiles.
-- If you would like to apply those defaults to your own profile, follow the guide below.
+It is possible to add a "NOT" statement to a filter string using `!` like so `!CROWD_CONTROL`  
 
-<details>
-<summary>[Click Me] - I confirm that my ElvUI version is 15.22 or higher</summary>
+ElvUI offers up to 8 tabs of filter sets (Named I -> VIII)  
+All active(green) tabs combined is what will show up on the main container  
+That's because you can't display everything you want with just one single filter string  
+It also means that, without fully understanding this new Blizzard system, you might see duplicate icons when a spell would return true in multiple of your filter set tabs. For 99% of cases we recommend to stick to our optimized default setups (also available via the "Reset Filters" button).
 
-<br>
+Enabling one or more checkboxes such as `Player or Pet` or `Stealable` adds the statement as an "AND" requirement  
+For example `HELPFUL` + enabled checkbox for `Use: Allow` will display all Buffs added via ID in "Whitelist"  
+And `HARMFUL` + enabled checkbox for `Use: Block` will display all Debuffs except the IDs in "Blacklist"  
 
-<details>
-<summary>[Click Me] - Reset Unitframe filters to the optimized defaults</summary>
+The following Blizzard restrictions apply at all times:  
+1) Whitelisting is limited to "You can only whitelist/track Buffs on friendly units via ID"  
+2) Blacklisting is limited to "You can only blacklist/block Debuffs on enemy units via ID"  
+3) You can NOT whitelist Debuffs on friendly units  
+4) You can NOT blacklist Buffs on enemy units  
 
-![Guide image: Unitframes](https://i.imgur.com/bZ2z41r.png)
+## Filter setup examples
 
-</details>
+**Show all Buffs you can apply except if their duration is longer than 5 minutes:**  
+`HELPFUL|PLAYER` + `Maximum Duration 300` + `Player or Pet` enabled (colored checkbox)  
 
-<details>
-<summary>[Click Me] - Reset Nameplate filters to the optimized defaults</summary>
+**Show only Buffs which are tracked on the Whitelist filter:**  
+`HELPFUL` + `Allow List: Whitelist` + `Use: Allow` enabled (colored checkbox)  
 
-![Guide image: Nameplates](https://i.imgur.com/JkK3Z9z.png)
+**Show only Debuffs applied by yourself except CC:**  
+`HARMFUL|PLAYER|!CROWD_CONTROL` + `Maximum Duration 0` + `Player or Pet` enabled (colored checkbox)  
 
-</details>
+**Show all your important hots and shields:**  
+`HELPFUL|RAID_IN_COMBAT|PLAYER` + `Maximum Duration 300`  
 
-</details>
+**Show only Debuffs which your current talent setup can dispel:**  
+`HARMFUL|RAID|PLAYER` + `Maximum Duration 0`
 
-## Available filters explained
+**Show Debuffs which anyone in your party or raid can dispel:**  
+`HARMFUL|RAID_PLAYER_DISPELLABLE` + `Maximum Duration 0`
 
-- `Player` enabling this checkbox will display all of **your own** auras. Buffs and Debuffs.
-- `Allow Others` enabling this checkbox will enable all other auras and also give you control how to filter them.
+## Valid filter strings  
 
-- `Filter Allow` enabling this checkbox means nothing will be displayed except IDs added in your selected **Allow List**.
-  - On friendly units only Buffs can be tracked via ID.
-  - On enemy units only Debuffs can be tracked via ID.
-  - Be careful on which unit you turn on the `Filter Allow` checkbox. You might end up missing important auras.
-- `Filter Block` enabling this checkbox means all IDs added in your selected **Block List** will be removed.
-  - The IDs you're adding into this list have to be considered never-secret by Blizzard.
-  - This very limited list of never-secret IDs can be found [here](https://www.wowhead.com/spells?filter=131;1;0)
+`HELPFUL`  
+Require it to be a Buff  
 
-- `Important` displays all auras with the important flag.
-  - You can use `/dump C_Spell.IsSpellImportant(ID)` and replace ID with the numeric ID of your test aura.
-  - This will print either true or false in your ingame chat then you'll know if its considered important or not.
-- `Dispellable` displays auras which are dispellable, purgable or stealable. Regardless if ur party or raid setup can handle it.
-- `Player Dispellable` displays auras someone in your party or raid can dispel, purge or steal. Depending on unit target.
-  - If you enable it on a enemy unit it shows buffs someone in your party or raid can purge or steal.
-  - If you enable it on a friendly unit it shows debuffs someone in your party or raid can dispel.
-- `Raid` displays a set of auras depending on unit target.
-  - If you enable it on a enemy unit, it shows all debuffs you apply.
-  - If you enable it on a friendly unit, it shows all debuffs your current spec/talent setup can dispel.
-- `Raid Frames` displays self-cast hots and shields.
-  - To check if your hot or shield is included, search for it in ElvUI -> Filters -> Select Filter -> Aura Indicator (Class).
-- `Is Cancelable` displays all buffs which you can right-click to cancel, such as mounts, oils and most raidbuffs.
-- `Crowd Control` displays all auras with the CC flag.
-  - You can use `/dump C_Spell.IsSpellCrowdControl(ID)` and replace ID with the numeric ID of your test aura.
-  - This will print either true or false in your ingame chat then you'll know if its considered CC or not.
-- `Big Defensive` displays all auras with the big defensive flag.
-  - You can use `/dump C_UnitAuras.AuraIsBigDefensive(ID)` and replace ID with the numeric ID of your test aura.
-  - This will print either true or false in your ingame chat then you'll know if its considered a big defensive or not.
-- `External Defensive` displays all auras with the external defensive flag.
-  - You can use `/dump C_Spell.IsExternalDefensive(ID)` and replace ID with the numeric ID of your test aura.
-  - This will print either true or false in your ingame chat then you'll know if its considered a external defensive or not.
+`HARMFUL`  
+Require it to be a Debuff  
+
+`PLAYER`  
+Require unit: "Player"(You), "Pet"(Yours), "Vehicle"(Yours)  
+
+`RAID`  
+If configuring Buffs: "Player"(You) can apply this aura  
+If configuring Debuffs: "Player"(You) can dispel it  
+
+`RAID_PLAYER_DISPELLABLE`  
+If configuring Buffs: Someone in your party or raid can purge or steal it  
+If configuring Debuffs: Someone in your party or raid can dispel it  
+
+`RAID_IN_COMBAT`  
+When combined with `HELPFUL` and `PLAYER` it will show self-cast hots and shields  
+Whats being displayed matches the ElvUI Aura Indicator (Class) list in the Filters Dropdown  
+
+`CANCELABLE`  
+Works on `HELPFUL|PLAYER` to show Buffs "Player"(You) can click off / cancel with right-click  
+
+`INCLUDE_NAME_PLATE_ONLY`  
+When added to the string, include nameplate-only flagged auras  
+
+`EXTERNAL_DEFENSIVE`  
+You can use `/dump C_Spell.IsExternalDefensive(ID)` and replace ID with the numeric ID of your test aura  
+This will print either true or false in your ingame chat then you'll know if its considered a external defensive or not  
+Some examples: Pain suppression, Iron Bark, Life Cocoon  
+
+`CROWD_CONTROL`  
+You can use `/dump C_Spell.IsSpellCrowdControl(ID)` and replace ID with the numeric ID of your test aura  
+This will print either true or false in your ingame chat then you'll know if its considered CC or not  
+Some examples: Fear, Polymorph, Entangling Roots  
+
+`BIG_DEFENSIVE`  
+You can use `/dump C_UnitAuras.AuraIsBigDefensive(ID)` and replace ID with the numeric ID of your test aura  
+This will print either true or false in your ingame chat then you'll know if its considered a big defensive or not  
+Some examples: Ice Block, Bubble, Blur, Barkskin  
+
+`IMPORTANT`  
+You can use `/dump C_Spell.IsSpellImportant(ID)` and replace ID with the numeric ID of your test aura  
+This will print either true or false in your ingame chat then you'll know if its considered important or not  
+Those are also special helpful auras that show on enemy even if non-stealable  
+
+`DISPELLABLE`  
+Displays auras which are dispellable, purgable or stealable. Regardless if your party or raid setup can handle it  
+
+## Filter checkboxes  
+
+**Those candidate checkboxes have multiple states:**  
+1) `Include` (colored checkbox)  
+2) `Exclude` (grey checkbox)  
+3) `Not used` (empty checkbox)  
+___
+
+`Player or Pet`  
+From any player or pet  
+Adds `{isFromPlayerOrPlayerPet = true}`  
+
+`Role`  
+Role aura - Tank/Heal/DPS  
+Adds `{isRoleAura = true}`  
+
+`Priority`  
+Priority aura  
+Adds `{isPriorityAura = true}`  
+
+`Stealable`  
+Stealable  
+Adds `{isStealable = true}`  
+
+`NP: All`  
+Nameplate: Show all  
+Adds `{nameplateShowAll = true}`  
+
+`NP: Personal`  
+Nameplate: Personal  
+Adds `{nameplateShowPersonal = true}`  
+
+`Can Apply`  
+Can apply aura  
+Adds `{canApplyAura = true}`  
+
+`Boss`  
+Boss aura - important stuff, was used for damage increase on Alleria P1 adds  
+Adds `{isBossAura = true}`  
+
+`Boss or Role`  
+The "either-or" between `Role` and `Boss`  
+Adds `{isBossOrRoleAura = true}`  
