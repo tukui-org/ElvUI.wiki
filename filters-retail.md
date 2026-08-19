@@ -1,30 +1,31 @@
 ## How filtering works in ElvUI for Midnight
 
-All filter strings are combined with a `|`  
-The very first string of each input box should always be `HARMFUL` (For Debuffs) or `HELPFUL` (For Buffs)  
-Piping multiple strings together should be imagined as an "AND" statement  
-Example `HARMFUL|RAID|PLAYER` means that it displays Debuffs which your current spec/talent setup can dispel  
+Filter strings are used to restrict the buffs/debuffs to be displayed  
+Every filter string must start with `HARMFUL` (for debuffs) or `HELPFUL` (for buffs)  
+Each filter restricts the buffs/debuffs selected further, separated by a separator `|`  
+Example is `HARMFUL|CROWD_CONTROL|PLAYER` to select CC applied by the current player  
 
-If you randomly pipe together strings without a logic you won't see any auras at all  
+If you join strings together without using the correct logic you may not see any auras at all  
 Example of a bad string: `HELPFUL|IMPORTANT|CROWD_CONTROL|BIG_DEFENSIVE`  
-That translates into "The aura is a buff which is important, a cc and big defensive" at the same time (Impossible)  
+That translates into "The aura is a buff which is important, a cc and big defensive" at the same time Impossible  
 
-It is possible to add a "NOT" statement to a filter string using `!` like so `!CROWD_CONTROL`  
+It is possible to add a `NOT` statement to a filter string using `!` like so `!CROWD_CONTROL`  
 
-ElvUI offers up to 8 tabs of filter sets (Named I -> VIII)  
-All active(green) tabs combined is what will show up on the main container  
+ElvUI offers up to 8 tabs of filter sets (named as roman numerals: `I` to `VIII`)  
+All active `green`-colored tabs combined is what will show up on the main container  
 That's because you can't display everything you want with just one single filter string  
-It also means that, without fully understanding this new Blizzard system, you might see duplicate icons when a spell would return true in multiple of your filter set tabs. For 99% of cases we recommend to stick to our optimized default setups (also available via the "Reset Filters" button).
+It also means that, without fully understanding this new Blizzard system, you might see duplicate icons when a spell would return true in multiple of your filter set tabs.  
+For 99% of cases we recommend to stick to our optimized default setups (also available via the `Reset Filters` button).  
 
-Enabling one or more checkboxes such as `Player or Pet` or `Stealable` adds the statement as an "AND" requirement  
-For example `HELPFUL` + enabled checkbox for `Use: Allow` will display all Buffs added via ID in "Whitelist"  
-And `HARMFUL` + enabled checkbox for `Use: Block` will display all Debuffs except the IDs in "Blacklist"  
+Enabling one or more checkboxes such as `Player or Pet` or `Stealable` adds the statement as an `AND` requirement  
+For example `HELPFUL` + enabled checkbox for `Use: Allow` will display all Buffs added via ID in `Allow List` (default: `Whitelist`)  
+And `HARMFUL` + enabled checkbox for `Use: Block` will display all Debuffs except the IDs in `Block List` (default: `Blacklist`)  
 
-The following Blizzard restrictions apply at all times:  
-1) Whitelisting is limited to "You can only whitelist/track Buffs on friendly units via ID"  
-2) Blacklisting is limited to "You can only blacklist/block Debuffs on enemy units via ID"  
-3) You can NOT whitelist Debuffs on friendly units  
-4) You can NOT blacklist Buffs on enemy units  
+The following *Blizzard restrictions|r apply at all times:  
+1. `Allow List is limited` to "You can only allow Buffs on friendly units via ID"  
+2. `Block List is limited` to "You can only block Debuffs on enemy units via ID"  
+3. You can NOT allow Debuffs on friendly units  
+4. You can NOT block Buffs on enemy units  
 
 ## Filter setup examples
 
