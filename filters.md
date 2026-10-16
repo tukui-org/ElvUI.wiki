@@ -1,9 +1,10 @@
 ***
 ### Retail filters guide for:
 
+- Forever
 - Midnight  
 
-[Link to the retail guide](https://github.com/tukui-org/ElvUI/wiki/filters-retail)  
+[Link to the guide](https://github.com/tukui-org/ElvUI/wiki/filters-retail)  
 
 ***
 
