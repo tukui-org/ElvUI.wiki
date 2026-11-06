@@ -5,6 +5,7 @@
 **3)** Right-click and extract it.  
 **4)** Then move the folder(s) to:  
 • `_retail_ / Interface / AddOns` -> Retail  
+• `_forever_ / Interface / AddOns` -> Forever  
 • `_classic_ / Interface / AddOns` -> Mists of Pandaria  
 • `_anniversary_ / Interface / AddOns` -> The Burning Crusade  
 • `_classic_era_ / Interface / AddOns` -> Classic Era, Hardcore, and Season of Discovery  
